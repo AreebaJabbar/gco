@@ -5,18 +5,23 @@ import Link from 'next/link';
 import { GALLERY_CATEGORIES } from '@/lib/gallery';
 
 const CATEGORY_COLORS = {
-  Church: 'bg-navy text-white',
-  'Fullness Reformed Institute': 'bg-brand text-white',
+  Outreach: 'bg-brand text-white',
   Orphanage: 'bg-leaf text-white',
-  Education: 'bg-[#b45309] text-white',
+  Ambulance: 'bg-rose-600 text-white',
+  'Fullness Community Development': 'bg-brand text-white',
+  'Fullness Reformed Institute': 'bg-brand text-white',
+  Church: 'bg-navy text-white',
+  'Brick Kiln Education & Freedom': 'bg-[#b45309] text-white',
 };
 
 const CATEGORY_ICONS = {
   All: 'fa-border-all',
-  Church: 'fa-church',
-  'Fullness Reformed Institute': 'fa-chalkboard-user',
+  Outreach: 'fa-hands-holding-child',
   Orphanage: 'fa-child',
-  Education: 'fa-graduation-cap',
+  Ambulance: 'fa-truck-medical',
+  'Fullness Community Development': 'fa-chalkboard-user',
+  Church: 'fa-church',
+  'Brick Kiln Education & Freedom': 'fa-dove',
 };
 
 const SQL_CREATE_TABLE = `-- Run this in your Supabase SQL Editor:
@@ -25,7 +30,7 @@ CREATE TABLE IF NOT EXISTS gallery (
   title TEXT,
   caption TEXT,
   image TEXT NOT NULL,
-  category TEXT NOT NULL CHECK (category IN ('Church', 'Fullness Reformed Institute', 'Orphanage', 'Education')),
+  category TEXT NOT NULL CHECK (category IN ('Outreach', 'Orphanage', 'Ambulance', 'Fullness Community Development', 'Church', 'Brick Kiln Education & Freedom')),
   sort_order INT DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL,
   updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
@@ -171,7 +176,19 @@ export default function AdminGalleryPage() {
 
   const filteredImages = useMemo(() => {
     if (filter === 'All') return images;
-    return images.filter((img) => img.category === filter);
+    return images.filter((img) => {
+      if (img.category === filter) return true;
+      if (
+        filter === 'Fullness Community Development' &&
+        img.category === 'Fullness Reformed Institute'
+      ) {
+        return true;
+      }
+      if (filter === 'Brick Kiln Education & Freedom' && img.category === 'Education') {
+        return true;
+      }
+      return false;
+    });
   }, [images, filter]);
 
   return (

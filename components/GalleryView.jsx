@@ -6,17 +6,22 @@ import { GALLERY_CATEGORIES } from '@/lib/gallery';
 
 const CATEGORY_ICONS = {
   All: 'fa-border-all',
-  Church: 'fa-church',
-  'Fullness Reformed Institute': 'fa-chalkboard-user',
+  Outreach: 'fa-hands-holding-child',
   Orphanage: 'fa-child',
-  Education: 'fa-graduation-cap',
+  Ambulance: 'fa-truck-medical',
+  'Fullness Community Development': 'fa-chalkboard-user',
+  Church: 'fa-church',
+  'Brick Kiln Education & Freedom': 'fa-dove',
 };
 
 const CATEGORY_COLORS = {
-  Church: 'bg-navy text-white',
-  'Fullness Reformed Institute': 'bg-brand text-white',
+  Outreach: 'bg-brand text-white',
   Orphanage: 'bg-leaf text-white',
-  Education: 'bg-[#b45309] text-white', // Warm amber
+  Ambulance: 'bg-rose-600 text-white',
+  'Fullness Community Development': 'bg-brand text-white',
+  'Fullness Reformed Institute': 'bg-brand text-white',
+  Church: 'bg-navy text-white',
+  'Brick Kiln Education & Freedom': 'bg-[#b45309] text-white', // Warm amber
 };
 
 export default function GalleryView({ initialImages = [] }) {
@@ -48,10 +53,22 @@ export default function GalleryView({ initialImages = [] }) {
     loadGallery();
   }, []);
 
-  // Filter images by active category
+  // Filter images by active category (with backward compatibility for legacy category names)
   const filteredImages = useMemo(() => {
     if (activeCategory === 'All') return images;
-    return images.filter((img) => img.category === activeCategory);
+    return images.filter((img) => {
+      if (img.category === activeCategory) return true;
+      if (
+        activeCategory === 'Fullness Community Development' &&
+        img.category === 'Fullness Reformed Institute'
+      ) {
+        return true;
+      }
+      if (activeCategory === 'Brick Kiln Education & Freedom' && img.category === 'Education') {
+        return true;
+      }
+      return false;
+    });
   }, [images, activeCategory]);
 
   // Lightbox keyboard controls

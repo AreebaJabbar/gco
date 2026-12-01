@@ -67,15 +67,15 @@ export default async function HomePage() {
       {/* HERO SECTION - Responsive across mobile, tablet, and desktop */}
       <section className="relative overflow-hidden border-b-2 border-silver/40 bg-navy-dark">
         <img
-          src="/assets/hero-home-bg.jpg"
+          src="/assets/hero-home-cover.jpg"
           alt="Global Connection Welfare Organization"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-top sm:object-[center_20%]"
         />
         <div
           className="absolute inset-0"
           style={{
             backgroundImage:
-              'radial-gradient(rgba(220,224,229,.10) 2px, transparent 2px), linear-gradient(105deg, rgba(1,22,72,0.92) 0%, rgba(6,36,99,0.76) 48%, rgba(5,78,160,0.45) 100%)',
+              'radial-gradient(rgba(220,224,229,.08) 2px, transparent 2px), linear-gradient(105deg, rgba(1,22,72,0.88) 0%, rgba(6,36,99,0.62) 48%, rgba(5,78,160,0.28) 100%)',
             backgroundSize: '24px 24px, 100% 100%',
           }}
         />

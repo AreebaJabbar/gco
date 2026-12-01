@@ -99,7 +99,7 @@ CREATE TABLE IF NOT EXISTS gallery (
   title TEXT,
   caption TEXT,
   image TEXT NOT NULL,
-  category TEXT NOT NULL CHECK (category IN ('Church', 'Fullness Reformed Institute', 'Orphanage', 'Education')),
+  category TEXT NOT NULL CHECK (category IN ('Outreach', 'Orphanage', 'Ambulance', 'Fullness Community Development', 'Church', 'Brick Kiln Education & Freedom')),
   sort_order INT DEFAULT 0,
   created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL,
   updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
