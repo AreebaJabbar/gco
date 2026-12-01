@@ -68,7 +68,7 @@ export default async function ProjectsPage() {
                     {p.subtitle}
                   </div>
                 )}
-                <p className="text-slate-600 leading-relaxed mb-4 text-xs sm:text-sm md:text-base">
+                <p className="text-slate-600 leading-relaxed mb-4 text-xs sm:text-sm md:text-base whitespace-pre-line">
                   {p.description}
                 </p>
 
