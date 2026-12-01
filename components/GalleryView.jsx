@@ -100,7 +100,7 @@ export default function GalleryView({ initialImages = [] }) {
   return (
     <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
       {/* Category Filter Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 sm:mb-14">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-14">
         {['All', ...GALLERY_CATEGORIES].map((category) => {
           const isActive = activeCategory === category;
 
@@ -112,7 +112,7 @@ export default function GalleryView({ initialImages = [] }) {
                 setActiveCategory(category);
                 setLightboxIndex(null);
               }}
-              className={`rounded-full px-5 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 inline-flex items-center justify-center border shadow-sm ${
+              className={`rounded-full px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-200 inline-flex items-center justify-center border shadow-sm ${
                 isActive
                   ? 'bg-navy border-navy text-white shadow-md scale-[1.02]'
                   : 'bg-white border-slate-200 text-slate-700 hover:border-brand hover:text-navy hover:bg-slate-50'
